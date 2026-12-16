@@ -5,11 +5,11 @@
 
 **Finalidade:** reutilizar o mecanismo de lançamento de aplicações entre projetos, com contratos explícitos e exemplos de integração.
 
-**Consumidores conhecidos:** Sky Rider e Laser-46, com versões diferentes.
+**Referência canônica:** [app-launcher e contratos](https://github.com/maujabur/app-launcher/blob/main/LEIA-ME.md) (acesso restrito). Distribuição local por Git subtree com versão e commit fixos. Configuração e scripts de entrada ficam no consumidor.
 
-**Estado em 2026-12-16:** extração para repositório independente em planejamento; Git subtree é a estratégia prevista. Contratos e estrutura ainda em definição. Não presumir compatibilidade entre versões.
+**Aplicabilidade:** sites estáticos offline em Linux e Windows, com modo palco opcional. Sky Rider e River Rider têm branches de integração. Laser-46 mantém scripts próprios e exige adaptação do empacotamento e das opções de áudio.
 
-**Origem:** [Sky Rider](https://github.com/maujabur/sky-rider). Atualizar com o repositório canônico após confirmação da extração.
+**Estado em 2026-12-16:** [v0.1.0](https://github.com/maujabur/app-launcher/tree/v0.1.0), contratos em consolidação. HTTP local e Chrome headless verificados em Linux no exemplo e nos dois consumidores. Atualização por subtree validada. Windows e modo palco interativo ainda sem validação desta versão.
 
 ## Contratos MQTT de controle e telemetria
 **Busca:** MQTT, estado, comando, QoS, LWT, telemetria, integração.
