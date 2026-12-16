@@ -27,3 +27,37 @@
 **Busca:** 9P2000, ESP32, Linux, v9fs, GPIO, sistema de arquivos remoto.
 
 **Finalidade:** expor recursos embarcados por uma interface de sistema de arquivos. [embedded-9p](https://github.com/maujabur/embedded-9p). Protótipo funcional em bancada; autenticação, desempenho temporal e recuperação de rede ainda requerem trabalho. Não presumir adequação a controle crítico ou redes não confiáveis.
+
+## Frigate: observações de câmeras IP (pessoas, zonas, contagem) por MQTT
+**Busca:** Frigate, detecção de pessoas, ocupação, zona, contagem, câmera IP, RTSP, MQTT, OpenVINO, Quick Sync, VAAPI, Docker, sem nuvem.
+
+**Finalidade:** obter observações estruturadas de câmeras IP e publicá-las por MQTT com processamento local. Avaliado como fonte de observações para automação de instalações e exposições, não como NVR.
+
+**Referência canônica:** [documentação do Frigate](https://docs.frigate.video/) e [releases](https://github.com/blakeblackshear/frigate/releases). Consulte a versão local antes de reutilizar.
+
+**Estado em 2026-12-16: avaliação em bancada, não validado para produção.** Frigate 0.18.4 em Docker, CPU Intel de 13ª geração com GPU integrada, uma câmera H.264 de 704x480 e uma segunda de 640x360 (detecção a 5 FPS, sem gravação nem snapshots).
+- *Verificado:* decodificação por hardware e inferência OpenVINO na GPU integrada; ~11 ms por inferência; ~32% de um núcleo com uma câmera e ~43% com duas (+0,56 GiB de RAM); 60 min com uma câmera e 30 min com duas sem quedas usando Quick Sync; eventos, contagens por câmera e por zona e objetos estacionários rastreados por mais de 20 min; operação sem JPEG no MQTT; latência do quadro até o MQTT ~0,24 s (exclui o atraso da câmera); estado inicial por MQTT (`frigate/onConnect` → `camera_activity`); API HTTP autenticada.
+- *Documentado, não avaliado:* outras classes de objetos, reconhecimento facial e de placas, gravação, `inertia` e `loitering_time` de zonas, autenticação e ACL do broker.
+- *Não avaliado:* precisão em ambiente real, contagem de entradas e saídas, operação por dias (observação de 24 h em curso), latência fim a fim, operação com a internet bloqueada.
+
+**Limitações e armadilhas observadas:**
+- `preset-vaapi` com iGPU Intel derrubou o ffmpeg a cada poucos minutos (`Failed to sync surface`), também fora do Frigate. `preset-intel-qsv-h264` e decodificação por software ficaram estáveis. Causa raiz não investigada; sem evidência para atribuir ao driver ou à câmera.
+- Contagem 0 não distingue "sem pessoas" de "sem observação". Contagens são publicadas só na mudança e não são retidas; falhas do stream não as zeram. Use `frigate/available`, `<cam>/status/detect` (heartbeat de 10 s), `<cam>/detect/state` e `frigate/onConnect`. Com o stream congelado, `status/detect` levou ~19 s para indicar `offline` e `process_fps` do `/api/stats` continuou normal.
+- Sem gravação nem snapshots, `/api/events` fica vazio; não há rota HTTP de objetos ativos. Reinício completo deixa objetos sem evento `end` e muda os IDs; reinício só do ffmpeg preservou o ID.
+- O Frigate não conta entradas e saídas; IDs fragmentam, então contar eventos `new` superestima. A contagem em zona usa a base da caixa e oscila com oclusão parcial.
+- O JPEG do objeto é publicado no MQTT com `retain` por padrão. Desligue com `cameras.<cam>.mqtt.enabled: false` e limpe o que já foi publicado.
+- O Frigate só substitui variáveis `{FRIGATE_*}` na configuração. Com `cap_drop: ALL` é preciso devolver CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID e KILL. A senha inicial do `admin` aparece uma única vez no log; `auth.reset_admin_password: true` gera outra.
+- Na segunda câmera, ~10% dos quadros foram descartados na fila de processamento, sem causa identificada.
+
+**Evidência:** relatório do laboratório de 2026-12-16 (repositório local sem remoto; dados brutos privados). Reproduza com a versão, o hardware e as câmeras locais.
+
+## go2rtc: restream de câmeras (embutido no Frigate)
+**Busca:** go2rtc, restream, RTSP, uma conexão por câmera, proxy de vídeo, WebRTC.
+
+**Finalidade:** reexportar o stream de uma câmera para vários consumidores com uma única conexão à câmera, útil quando a câmera limita conexões RTSP simultâneas. Vem integrado ao Frigate.
+
+**Referência canônica:** [go2rtc](https://github.com/AlexxIT/go2rtc) e [restream no Frigate](https://docs.frigate.video/configuration/restream).
+
+**Estado em 2026-12-16:** *verificado* apenas como restream interno do Frigate 0.18.4 (RTSP local consumido pelo ffmpeg do Frigate, duas câmeras, sem erros); com a origem inacessível, o Frigate reportou `status/detect offline`. *Não avaliado:* uso independente, WebRTC e HLS, vários consumidores, reconexão prolongada.
+
+**Limitações:** a API (1984) e o RTSP (8554) não têm autenticação por padrão; não publique no host. Não justifica registro próprio fora do Frigate sem uso independente.

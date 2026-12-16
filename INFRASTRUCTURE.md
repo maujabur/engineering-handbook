@@ -17,4 +17,11 @@
 
 **Prática:** manter versões de SDK e dependências isoladas; conferir ambiente ativo e ferramentas disponíveis antes de instalar ou compilar. Há experiência de bancada com ESP-IDF 5.5.6 e versões 6.x. Não presumir que um ambiente esteja instalado em determinada máquina. Consultar documentação do projeto e estado local.
 
+## Contêineres Docker em servidores compartilhados com agentes
+**Busca:** Docker, Compose, grupo docker, tmux, sg docker, sub-rede, portas, Tailscale, firewall.
+
+**Prática:** projeto Compose próprio com sub-rede explícita fora de 172.17.0.0/16, portas publicadas só em loopback e na interface Tailscale, `restart: "no"` em experimentos e verificação de portas e sub-redes antes de subir. Quem entra no grupo `docker` só o obtém em sessões novas: um servidor tmux iniciado antes não o herda. Compare `id -Gn` do processo com `id -Gn <usuário>` e use `sg docker -c '...'` sem reiniciar sessões. O acesso ao grupo `docker` equivale a root; não o use para contornar permissões negadas. Firewall do host pode não ser inspecionável sem sudo; registre a limitação e teste as portas de fora do contêiner.
+
+**Evidência em 2026-12-16:** laboratório Frigate (relatório local).
+
 Este catálogo não contém credenciais, endereços privados, inventário de hosts ou autorização de acesso.
