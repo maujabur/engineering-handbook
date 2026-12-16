@@ -9,7 +9,7 @@
 
 **Aplicabilidade:** sites estáticos offline em Linux e Windows, com modo palco opcional. [Sky Rider](https://github.com/maujabur/sky-rider/commit/e6c5fa183a50ce26ed99e04bbf1ca54310584007) e [River Rider](https://github.com/maujabur/river-rider/commit/451732f13d622ad540525578ec2c83412ea1cd73) incorporaram v0.2.0 via subtree. Ao migrar de v0.1.0, atualize os adaptadores conforme a documentação canônica. Laser-46 mantém scripts próprios.
 
-**Estado em 2026-12-16:** [v0.2.0](https://github.com/maujabur/app-launcher/tree/v0.2.0) com diagnóstico independente por clone ou ZIP. HTTP local, persistência, políticas de autoplay e integração verificados em Linux com Chrome headless. [Validação física e regressão de autoplay](https://github.com/maujabur/app-launcher/blob/1e3175ee6bae3dcbd1b5082cf57a4a3c1626542c/docs/autoplay.md). O operador confirmou inicialização normal e modo palco pelo pendrive em Linux e Windows. Autoplay com yes verificado no Chrome em Linux, pendente no equipamento físico.
+**Estado em 2026-12-16:** [v0.2.1](https://github.com/maujabur/app-launcher/tree/v0.2.1) com diagnóstico independente e autoplay solicitado por padrão no modo palco da demo e do modelo. HTTP local, persistência, políticas de autoplay e integração verificados em Linux com Chrome headless. [Validação física e regressão de autoplay](https://github.com/maujabur/app-launcher/blob/v0.2.1/docs/autoplay.md). O operador confirmou inicialização normal e modo palco pelo pendrive em Linux e Windows. Com AUDIO_AUTOPLAY=yes, confirmou também autoplay em modo palco nos dois sistemas.
 
 ## Contratos MQTT de controle e telemetria
 **Busca:** MQTT, estado, comando, QoS, LWT, telemetria, integração.
