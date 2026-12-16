@@ -5,6 +5,13 @@
 
 **Origem:** [linux-toolbox](https://github.com/maujabur/linux-toolbox). Consulte os utilitários e documentação existentes antes de criar novos scripts de operação. A restauração da estrutura de uma sessão não garante a restauração dos processos ou do trabalho.
 
+## Permissões do codex-agente no Linux
+**Busca:** Codex CLI, workspace-write, rede, on-request, approvals_reviewer, Git, SSH.
+
+**Aplicabilidade:** [procedimento no linux-toolbox](https://github.com/maujabur/linux-toolbox/blob/main/docs/codex-agente.md) para projetos confiáveis com diretório próprio do codex-agente. Habilita rede no sandbox e encaminha pedidos de ampliação de permissões ao usuário. Políticas gerenciadas e opções da sessão podem prevalecer.
+
+**Evidência em 2026-12-16:** [configuração e testes](https://github.com/maujabur/linux-toolbox/commit/b7f86657cabd53af754a0effe55637a4400ef59e). Quatro valores confirmados por config/read em processo isolado do Codex CLI 0.177.4.
+
 ## Ambientes ESP-IDF isolados
 **Busca:** ESP-IDF, versões, esptool, Python, toolchain, build reproduzível.
 
