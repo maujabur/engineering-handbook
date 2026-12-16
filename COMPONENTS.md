@@ -7,9 +7,9 @@
 
 **Referência canônica:** [app-launcher e contratos](https://github.com/maujabur/app-launcher/blob/main/LEIA-ME.md) (acesso restrito). Distribuição local por Git subtree com versão e commit fixos. Configuração e scripts de entrada ficam no consumidor.
 
-**Aplicabilidade:** sites estáticos offline em Linux e Windows, com modo palco opcional. [Sky Rider](https://github.com/maujabur/sky-rider/commit/f8f59a2a0a56073b475899ed40ccef1c9cdc609f) e [River Rider](https://github.com/maujabur/river-rider/commit/ba89d501b03e97ed21828040a2802b80dac0c32f) incorporaram v0.1.0 em main com o histórico de subtree preservado. Laser-46 mantém scripts próprios e exige adaptação do empacotamento e das opções de áudio.
+**Aplicabilidade:** sites estáticos offline em Linux e Windows, com modo palco opcional. [Sky Rider](https://github.com/maujabur/sky-rider/commit/e6c5fa183a50ce26ed99e04bbf1ca54310584007) e [River Rider](https://github.com/maujabur/river-rider/commit/451732f13d622ad540525578ec2c83412ea1cd73) incorporaram v0.2.0 via subtree. Ao migrar de v0.1.0, atualize os adaptadores conforme a documentação canônica. Laser-46 mantém scripts próprios.
 
-**Estado em 2026-12-16:** [v0.1.0](https://github.com/maujabur/app-launcher/tree/v0.1.0), contratos em consolidação. HTTP local e Chrome headless verificados em Linux no exemplo e nos dois consumidores. Atualização por subtree validada. Windows e modo palco interativo ainda sem validação desta versão.
+**Estado em 2026-12-16:** [v0.2.0](https://github.com/maujabur/app-launcher/tree/v0.2.0) com diagnóstico independente por clone ou ZIP. HTTP local, persistência, políticas de autoplay e integração verificados em Linux com Chrome headless. Saída sonora física, tela cheia interativa e Windows pendentes.
 
 ## Contratos MQTT de controle e telemetria
 **Busca:** MQTT, estado, comando, QoS, LWT, telemetria, integração.
