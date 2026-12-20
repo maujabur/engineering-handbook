@@ -14,3 +14,18 @@
 **Referências:** [manual vigente](https://github.com/maujabur/linux-toolbox/blob/main/docs/esp-recover.md) e [implementação integrada](https://github.com/maujabur/linux-toolbox/blob/8d8099e428869f6082ee04d0bf4730cf14078d39/scripts/esp-recover.sh).
 
 **Evidências:** [validação da ferramenta instalada](https://github.com/maujabur/embedded-9p/blob/2a540a9573d4175cb1daed2469b28939d1317797/coordination/reports/20261216-0511_codex_infra006-esp-recover.md) e [ensaios do comando esptool após entrada manual e por software](https://github.com/maujabur/embedded-9p/blob/95f7c95fb387914b7860115add7082e76e9a03a1/coordination/reports/20261216-0422_codex_m003j-watchdog.md).
+
+## awesome-gamedev-agent-skills — referência para agentes de desenvolvimento de jogos
+**Busca:** game development, Agent Skills, Codex, Kiro, Three.js, playtest, Playwright, game feel, câmera, física, IA, steering, simulação, geração procedural, gamepad, IMU.
+
+**Finalidade:** catálogo externo de instruções, exemplos e scripts para agentes de desenvolvimento de jogos; não é uma engine nem uma dependência de execução dos jogos. Aplicável especialmente à série Rider e a outras experiências interativas.
+
+**Aplicabilidade:** consultar seletivamente `web-game-playtest` (interação real no navegador, screenshots e erros), `game-ai`, `ai-behavior-trees-utility-ai`, `physics-tuning`, `procedural-gen`, `camera-systems`, `input-systems`, `game-feel`, `game-visuals` e `game-loop`. Prioridade experimental: complementar os testes de lógica e simulação do Street Rider com testes de interação via navegador. Preservar a arquitetura, os testes, o funcionamento offline e os requisitos de cada projeto.
+
+**Estado em 2026-12-20:** recurso externo Apache-2.0 avaliado documentalmente; instalação, compatibilidade operacional e benefícios ainda não homologados por nós. Prevista preservação por fork sob controle do responsável e clone local, com revisão das alterações upstream antes de atualizar as skills utilizadas.
+
+**Limitações:** o catálogo cobre várias engines; exemplos de disciplinas nem sempre têm implementação direta em Three.js. Na avaliação, as skills de Three.js referenciavam r187, enquanto Street Rider utilizava r164: verificar a API local, sem migração automática. Não instalar todas as skills nem habilitar o roteador global indiscriminadamente; revisar instruções e scripts antes de executar, delimitar escopo e orçamento de ciclos autônomos. Testes de bots e de navegador não substituem playtest humano nem medição no hardware-alvo.
+
+**Referências:** [upstream](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), [catálogo](https://github.com/gamedev-skills/awesome-gamedev-agent-skills#catalog), [compatibilidade](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/docs/COMPATIBILITY.md) e [web-game-playtest](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/web-game-playtest).
+
+**Evidência documental:** [snapshot upstream de 20/12/2026](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/4a1a306d4edd3b7668012d3f5a2849246ed5be10); [testes existentes do Street Rider](https://github.com/maujabur/street-rider/blob/main/project/TESTING.md). Não há evidência de execução das skills em nossos projetos nesta data.
