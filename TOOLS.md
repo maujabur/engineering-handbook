@@ -29,3 +29,16 @@
 **Referências:** [upstream](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), [catálogo](https://github.com/gamedev-skills/awesome-gamedev-agent-skills#catalog), [compatibilidade](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/docs/COMPATIBILITY.md) e [web-game-playtest](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/main/skills/web-engines/web-game-playtest).
 
 **Evidência documental:** [snapshot upstream de 20/12/2026](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/4a1a306d4edd3b7668012d3f5a2849246ed5be10); [testes existentes do Street Rider](https://github.com/maujabur/street-rider/blob/main/project/TESTING.md). Não há evidência de execução das skills em nossos projetos nesta data.
+
+## kiro-move — mover projetos preservando conversas do Kiro
+**Busca:** Kiro IDE, migração de workspace, sessões, histórico de agentes, caminhos, Git worktree, reorganização de repositórios.
+
+**Problema:** mover um projeto com `mv` pode deixar conversas de agentes associadas ao caminho anterior do workspace. O utilitário Python `kiro-move` move a árvore e migra sessões correspondentes (inclusive de subpastas), atualizando seus caminhos e índices. Oferece dry-run, registro de operações e undo do último movimento registrado; tenta reparar vínculos de Git worktrees e avisa sobre referências textuais ao caminho antigo.
+
+**Aplicabilidade:** Linux, armazenamento local de sessões do Kiro compatível com a estrutura tratada pelo script. Fechar janelas e processos pertinentes, efetuar backup dos dados de sessão, simular com `kiro-move -n ORIGEM DESTINO`, conferir o destino e executar sem `--force`. Verificar projeto, sessões, avisos e log após cada movimento.
+
+**Estado em 2026-12-20:** script local existente, inspecionado documentalmente e utilizado com sucesso conforme relato do responsável na reorganização do projeto Escalada e da árvore openFrameworks. Identificou referência residual em script auxiliar. Repositório próprio e distribuição pelo PATH propostos, ainda não realizados nesta avaliação.
+
+**Limitações:** não é uma transação atômica; falhas parciais podem deixar a pasta movida e sessões pendentes. Undo e reparos de worktrees exigem homologação específica. Não reescreve referências nos arquivos do projeto. A estrutura interna do Kiro pode mudar; não presumir compatibilidade com outras versões ou plataformas. Não publicar dados de sessões, logs privados ou credenciais.
+
+**Referência e evidência:** implementação local fornecida pelo responsável e relato de migração bem-sucedida em 20/12/2026. Link canônico pendente da criação do repositório próprio; testes e recuperação são prioridades de evolução.
