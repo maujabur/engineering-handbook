@@ -64,3 +64,14 @@
 **Estado em 2026-12-16:** *verificado* apenas como restream interno do Frigate 0.18.4 (RTSP local consumido pelo ffmpeg do Frigate, duas câmeras, sem erros); com a origem inacessível, o Frigate reportou `status/detect offline`. *Não avaliado:* uso independente, WebRTC e HLS, vários consumidores, reconexão prolongada.
 
 **Limitações:** a API (1984) e o RTSP (8554) não têm autenticação por padrão; não publique no host. Não justifica registro próprio fora do Frigate sem uso independente.
+
+## Estação declarativa de calibração de aplicações
+**Busca:** calibração, tuning, game feel, parâmetros URL, perfis JSON, painel técnico, JavaScript, Rider, offline.
+
+**Finalidade:** experimentar parâmetros sem editar código nem alterar os padrões da aplicação. Um catálogo declarativo único gera a interface e valida as URLs, com valores padrão obtidos da configuração original, limites, tipos e unidades. Perfis nomeados, importação JSON validada e links compartilháveis; a aplicação abre em outra aba com os ajustes experimentais.
+
+**Referência canônica:** [Deep Rider — contrato e documentação de calibração](https://github.com/maujabur/deep-rider/blob/main/project/CALIBRATION.md). Núcleo independente do jogo em `docs/tuning/` (validação, perfis, modelo e painel); o consumidor fornece o catálogo, configuração, versão e página de integração.
+
+**Estado em 2026-12-21:** integrado ao Deep Rider, versão 20261221-1748, com 36 entradas e indicadores derivados; revisão [d252690](https://github.com/maujabur/deep-rider/blob/d252690f18a8f627aa9454d57b0f1463cc5737ba/project/CALIBRATION.md). Segundo relatório do agente, 287 testes unitários e 233/233 verificações de playtest, incluindo calibração, offline e subdiretório; trace de referência preserva a dinâmica padrão. Arquivos e documentação confirmados no remoto; testes não reexecutados independentemente pelo coordenador.
+
+**Aplicabilidade e limites:** páginas estáticas, inclusive GitHub Pages e launcher local; requer aplicação que interprete os parâmetros da URL. Sem sincronização ao vivo, administração em rede, teste em celular físico ou reutilização demonstrada em segundo jogo. Manter no repositório de origem até um segundo consumidor justificar extração. Ver também o procedimento de cache de navegação para sites com múltiplas páginas em [PROCEDURES.md](PROCEDURES.md).
