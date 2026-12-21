@@ -21,3 +21,14 @@ Use a ferramenta [esp-recover](TOOLS.md#esp-recover--recuperação-de-esp32-s3-p
 **Limitações:** verificação em Linux com GNU Make; não generalizar para Xcode, Visual Studio ou todas as versões do Project Generator. Auditar caminhos absolutos residuais, addons e artefatos de compilação; testar reconstrução limpa quando necessário. A documentação upstream desaconselha caminhos não convencionais pela fragilidade de referências relativas dos geradores.
 
 **Referências:** [template Linux de Makefile](https://github.com/openframeworks/openFrameworks/blob/master/scripts/templates/linux64/Makefile), [config.make](https://github.com/openframeworks/openFrameworks/blob/master/scripts/templates/linux64/config.make) e [documentação do Project Generator](https://github.com/openframeworks/openFrameworks/blob/master/docs/projectgenerator.md).
+
+## Cache offline de navegação em aplicações estáticas com múltiplas páginas
+**Busca:** service worker, cache, PWA, GitHub Pages, offline, subdiretório, index.html, navegação, Rider.
+
+**Problema:** normalizar toda navegação terminada em `/` ou `/index.html` para a página inicial faz uma segunda página (por exemplo, `calibration/`) sobrescrever a home no cache offline.
+
+**Procedimento:** preservar a origem e o caminho da página; normalizar apenas o `index.html` terminal para a pasta correspondente. Remover query/hash da chave de navegação somente quando a resposta HTML é independente desses valores (como nas aplicações estáticas Rider, em que o JavaScript interpreta a query). Não generalizar para páginas cujo conteúdo depende da query. Manter chaves distintas para home e subpáginas, incluir os recursos de todas as páginas no precache e revisar o comportamento de fallback para páginas não armazenadas. Validar online e offline, na raiz e em subdiretório, alternando entre home e páginas auxiliares em ambas as ordens e com queries experimentais.
+
+**Referência canônica:** [Deep Rider — offline e achados de calibração](https://github.com/maujabur/deep-rider/blob/main/project/CALIBRATION.md), [implementação de pageKey e fluxo network-first](https://github.com/maujabur/deep-rider/blob/d252690f18a8f627aa9454d57b0f1463cc5737ba/docs/sw.js).
+
+**Estado em 2026-12-21:** corrigido no Deep Rider na revisão [2c3d4bd](https://github.com/maujabur/deep-rider/commit/2c3d4bd6a506f7d93314fc741442865bfb6998a3), com validação offline relatada pelo agente na Missão 001-H; não reexecutada independentemente. Revisar o kit offline de series-rider e demais consumidores antes de replicar; não se presume que todos tenham o mesmo defeito. O fallback para home em navegação não encontrada permanece uma decisão específica do Deep Rider, não uma regra geral.
