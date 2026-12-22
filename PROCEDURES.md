@@ -32,3 +32,14 @@ Use a ferramenta [esp-recover](TOOLS.md#esp-recover--recuperação-de-esp32-s3-p
 **Referência canônica:** [Deep Rider — offline e achados de calibração](https://github.com/maujabur/deep-rider/blob/main/project/CALIBRATION.md), [implementação de pageKey e fluxo network-first](https://github.com/maujabur/deep-rider/blob/d252690f18a8f627aa9454d57b0f1463cc5737ba/docs/sw.js).
 
 **Estado em 2026-12-21:** corrigido no Deep Rider na revisão [2c3d4bd](https://github.com/maujabur/deep-rider/commit/2c3d4bd6a506f7d93314fc741442865bfb6998a3), com validação offline relatada pelo agente na Missão 001-H; não reexecutada independentemente. Revisar o kit offline de series-rider e demais consumidores antes de replicar; não se presume que todos tenham o mesmo defeito. O fallback para home em navegação não encontrada permanece uma decisão específica do Deep Rider, não uma regra geral.
+
+## Identidade distinta de PWAs na mesma origem
+**Busca:** PWA, manifest, id, GitHub Pages, aplicativos instalados, identidade, colisão, Chrome, offline, subdiretório.
+
+**Problema:** `id: "./"` não distingue aplicativos publicados em subdiretórios da mesma origem. O identificador é resolvido relativamente à origem de `start_url`, enquanto `start_url` e `scope` relativos são resolvidos a partir da URL do manifesto. Aplicativos diferentes podem ser reconhecidos como a mesma instalação.
+
+**Procedimento:** atribuir um `id` estável e exclusivo por aplicativo (por exemplo, `/deep-rider/`), manter `start_url` e `scope` relativos quando a distribuição precisa funcionar na raiz e em subdiretórios. Validar as URLs resolvidas e, em Chromium, o identificador calculado pelo navegador; testar coexistência de instalações. Não mudar IDs de aplicativos existentes sem uma estratégia de migração. Se a identidade anterior estava errada, orientar reinstalação e preservar os dados: não selecionar a opção de apagar dados do site ao desinstalar. LocalStorage é isolado por origem, não por caminho; usar chaves e nomes de cache distintos.
+
+**Referência:** [Deep Rider — identidade PWA](https://github.com/maujabur/deep-rider/blob/main/project/INSTALL-IDENTITY.md) e [MDN — manifest id](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id).
+
+**Estado em 2026-12-22:** colisão entre Série Rider e Deep Rider observada pelo proprietário no Chrome desktop. Correção publicada no [Deep Rider, 3c86563](https://github.com/maujabur/deep-rider/commit/3c86563); segundo relatório do agente, 379 testes unitários e 116/116 verificações das jornadas afetadas, incluindo o identificador calculado na raiz e em subdiretório. Coexistência após reinstalação em hardware real ainda não demonstrada. Correção dos demais Riders e do gerador offline compartilhado permanece pendente.
