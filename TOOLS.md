@@ -42,3 +42,17 @@
 **Limitações:** não é uma transação atômica; falhas parciais podem deixar a pasta movida e sessões pendentes. Undo coberto inicialmente por teste sintético; recuperação de falhas parciais e reparos de worktrees exigem homologação específica. Não reescreve referências nos arquivos do projeto. A estrutura interna do Kiro pode mudar; não presumir compatibilidade com outras versões ou plataformas. Não publicar dados de sessões, logs privados ou credenciais.
 
 **Referência e evidência:** implementação local fornecida pelo responsável e relato de migração bem-sucedida em 20/12/2026. [Repositório canônico (acesso restrito)](https://github.com/maujabur/kiro-move), [baseline com testes e documentação](https://github.com/maujabur/kiro-move/tree/fb00db19abcf26b0a3329520292fdd75198795cf). Recuperação transacional e compatibilidade continuam prioridades de evolução.
+
+## Snapshot técnico de observação — jogos e simulações interativas
+
+**Busca:** playtest, observabilidade, telemetria sob demanda, snapshot JSON, seed, estado da simulação, diagnóstico, comportamentos emergentes, reprodução de ocorrências.
+
+**Finalidade:** associar uma observação humana durante a execução ao estado interno do sistema naquele instante. Um comando técnico explícito exporta um registro estruturado local, complementando capturas de tela e relatos de playtest, sem interromper ou modificar a dinâmica observada.
+
+**Aplicabilidade:** jogos, simulações de agentes, instalações interativas e outras aplicações com estado dinâmico. Envelope candidato: versão do formato e da aplicação, instante UTC e tempo simulado, seed quando aplicável, configuração efetiva, posição e estado do objeto controlado, entidades relevantes com identificadores e estados disponíveis. O conteúdo específico pertence a cada aplicação; distinguir grandezas percebidas pelo participante de dados internos de diagnóstico. Limitar volume, explicitar campos indisponíveis e evitar dados pessoais, credenciais ou transmissão automática.
+
+**Estado em 2026-12-24:** proposta em desenvolvimento no Deep Rider, acionada pelo atalho P na especificação. Ainda sem validação operacional confirmada neste registro. É candidata à reutilização na série Rider e em outros projetos, não uma biblioteca comum disponível. Avaliar a experiência real antes de estabilizar um contrato compartilhado ou extrair implementação.
+
+**Limitações:** snapshot pontual não é histórico contínuo, gravação integral, savegame nem garantia de reprodução determinística. Não acrescentar controles permanentes ao HUD por padrão. Preservar operação offline; validar ausência de efeitos sobre a simulação e adequação de custo e tamanho.
+
+**Referências:** [especificação inicial no Deep Rider](https://github.com/maujabur/deep-rider/blob/main/project/ROADMAP.md#technical-observation-snapshot-and-mobile-stop-simplification-2026-12-24) e [visão transversal da série Rider](https://github.com/maujabur/series-rider/blob/main/README.md#observabilidade-durante-o-playtest). Atualizar este registro com a implementação, limitações e evidências após a validação.
