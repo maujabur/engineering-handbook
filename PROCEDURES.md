@@ -43,3 +43,16 @@ Use a ferramenta [esp-recover](TOOLS.md#esp-recover--recuperação-de-esp32-s3-p
 **Referência:** [Deep Rider — identidade PWA](https://github.com/maujabur/deep-rider/blob/main/project/INSTALL-IDENTITY.md) e [MDN — manifest id](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/id).
 
 **Estado em 2026-12-22:** colisão entre Série Rider e Deep Rider observada pelo proprietário no Chrome desktop. Correção publicada no [Deep Rider, 3c86563](https://github.com/maujabur/deep-rider/commit/3c86563); segundo relatório do agente, 379 testes unitários e 116/116 verificações das jornadas afetadas, incluindo o identificador calculado na raiz e em subdiretório. Coexistência após reinstalação em hardware real ainda não demonstrada. Correção dos demais Riders e do gerador offline compartilhado permanece pendente.
+
+## Saída serial íntegra no USB Serial/JTAG do ESP32-S3 (Arduino-ESP32 2.0.x)
+**Busca:** ESP32-S3, USB Serial/JTAG, HWCDC, Serial, CLI, perda de dados, truncamento, flush, DTR, RTS, reset, pyserial.
+
+**Problema:** em uma CLI serial, rajadas de várias `Serial.print` pequenas (ex.: um HELP de ~2,4 kB) chegavam com trechos perdidos ao terminal, com a placa conectada. Separadamente, um cliente pyserial que baixava DTR/RTS logo após abrir a porta reiniciava a placa.
+
+**Procedimento:** compor cada linha num buffer e emiti-la com uma única `Serial.write` seguida de `Serial.flush()`. Aumentar o buffer de TX (`Serial.setTxBufferSize(4096)` antes de `begin`) e usar um timeout de TX curto e não nulo (`Serial.setTxTimeoutMs(50)`). Sem terminal conectado, o HWCDC descarta os dados sem bloquear. No cliente, manter DTR/RTS no estado padrão do Linux, sem baixá-los. Confirmar pela ausência do banner `ESP-ROM` ao abrir a porta e por uma captura bruta (`stty raw` + `cat`), que separa defeito do firmware de defeito do cliente.
+
+**Estado em 2026-12-28:** *observado e corrigido em bancada* numa placa (StamPLC/Stamp-S3A), com Arduino-ESP32 2.0.17 (`espressif32@6.9.0`), `ARDUINO_USB_MODE=1` e `ARDUINO_USB_CDC_ON_BOOT=1`. A causa interna no HWCDC não foi isolada; a correção é empírica.
+
+**Limitações:** não avaliado com Arduino-ESP32 3.x, com USB-OTG/TinyUSB CDC, nem em outros chips ou sistemas operacionais. Outros terminais podem manipular DTR/RTS de forma diferente. Para placa presa em modo download, ver [esp-recover](TOOLS.md#esp-recover--recuperação-de-esp32-s3-preso-em-modo-download).
+
+**Referência canônica:** [implementação do sink serial](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/firmware/src/service.cpp), [configuração da porta](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/firmware/src/board.cpp), [cliente rcl.py](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/tools/rcl.py). **Evidência:** [registro de bancada](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/docs/experiments/2026-12-28-bancada-sem-movimento.md).

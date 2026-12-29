@@ -103,3 +103,34 @@
 **Referência canônica:** [kit offline da Série Rider](https://github.com/maujabur/series-rider/tree/main/tools/offline), [diagnóstico do Deep Rider](https://github.com/maujabur/deep-rider/blob/main/project/INSTALL-IDENTITY.md) e [documentação do Chrome](https://developer.chrome.com/docs/capabilities/pwa-manifest-id).
 
 **Estado em 2026-12-23:** Deep Rider já tinha identidade própria com validação Chrome relatada. Série Rider, Sky Rider, River Rider e Street Rider receberam IDs próprios e testes de regressão; o kit agora deriva a identidade do identificador do aplicativo. Testes focalizados de resolução de URL e geração de manifesto aprovados. Instalações antigas do Chromium com a identidade compartilhada são distintas das novas; reinstalar sem solicitar a limpeza dos dados do site. Não foi validada a migração de instalações físicas.
+
+## M5Stack Unit RollerCAN (U188) por CAN a partir do StamPLC
+**Busca:** RollerCAN, Roller485, U188, BLDC, FOC, motor, CAN, TWAI, StamPLC, ESP32-S3, motion control, M5Stack, firmware legado, háptico, detente.
+
+**Finalidade:** comandar e ler o RollerCAN por CAN 2.0B (29 bits, 1 Mbit/s) com CLI serial em unidades físicas, escritas confirmadas por leitura, lista de permissão (nada persistente no motor) e saída desabilitada no boot. Núcleo C++ independente de Arduino, testado no host.
+
+**Referência canônica:** [rollercan-stamplc](https://github.com/maujabur/rollercan-stamplc): [CLI](https://github.com/maujabur/rollercan-stamplc/blob/main/docs/cli.md), [resumo do protocolo](https://github.com/maujabur/rollercan-stamplc/blob/main/docs/references/protocolo-can.md), [segurança](https://github.com/maujabur/rollercan-stamplc/blob/main/docs/seguranca.md), [firmware interno](https://github.com/maujabur/rollercan-stamplc/blob/main/docs/references/firmware-interno.md). Fontes do fabricante e versões consultadas em [referências](https://github.com/maujabur/rollercan-stamplc/blob/main/docs/references/referencias.md).
+
+**Aplicabilidade:** StamPLC (CAN TX GPIO 42, RX GPIO 43), PlatformIO `espressif32@6.9.0` (Arduino-ESP32 2.0.17), RollerCAN em modo CAN. Os exemplos da biblioteca M5Unit-Roller usam GPIO 16/17, que não servem para o StamPLC. A biblioteca oficial não foi usada no build por bloquear por longos períodos e misturar códigos de erro com valores ([decisão](https://github.com/maujabur/rollercan-stamplc/blob/main/docs/decisions/0002-biblioteca-vs-driver-proprio.md)).
+
+**Estado em 2026-12-28 (uma unidade):**
+- *Validado em bancada pelo agente, somente leitura:* descoberta, leitura de modo, saída, telemetria, tensão e PID a 1 Mbit/s; 2 timeouts em 5700 quadros em ~8 min, `bus_errors=0`.
+- *Validado em bancada pelo agente, por quadros:* o motor testado **não responde à consulta de status `0x02`** e devolve dados zerados, sem eco do índice, para `0x7060+` (versão e UID). É o comportamento do código V2 publicado. Firmware **anterior ao V3** (inferido; número exato não legível por CAN). O host detecta e opera em modo legado.
+- *Observado pelo operador, qualitativo:* velocidades baixas inconstantes com o PID de fábrica; no **modo posição não há limite de velocidade** (a saída do PID de posição é corrente, limitada só por `0x7017`, como confirma o código); 30 mA quase giram o eixo sem carga; testes de perda de cabo e de watchdog funcionaram; o corte de alimentação para o motor.
+- *Medido pelo operador, com log:* o contador do modo ENCODER (`0x7033`) é o **índice de detente** do modo háptico (SmartKnob), não um ângulo: 220 em ~5 voltas (~44 por volta; código: 43,8). Sem torque com a saída OFF; com torque após ENABLE.
+- *Simulado apenas:* detecção de stall com a saída ON em firmware legado.
+
+**Limitações:** um DISABLE não chega ao motor se o barramento cair; a parada garantida é cortar a alimentação. Em firmware < V3, os bits de falha com a saída OFF são desconhecidos. Movimento sem instrumentação até esta data. Atualização do firmware interno não avaliada.
+
+**Evidências:** [CAN a 12 V e diagnóstico por TRACE](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/docs/experiments/2026-12-28-bancada-12v.md), [primeiros movimentos](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/docs/experiments/2026-12-28-primeiros-movimentos.md), [relatório da missão](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/docs/missions/001-relatorio-avaliacao.md).
+
+## StamPLC: PWR-CAN e PWR-485 alimentados pela entrada DC
+**Busca:** StamPLC, PWR-CAN, PWR-485, XT30, alimentação, USB, tensão, INA226, RollerCAN, Roller485.
+
+**Problema:** os conectores PWR-CAN e PWR-485 do StamPLC repassam diretamente a entrada DC da placa (6–36 V). Alimentada só por USB, a placa funciona, mas os periféricos do barramento recebem tensão insuficiente e não respondem. Sem um nó ativo para dar ACK, o host vê erros de barramento. No outro extremo, uma entrada acima da faixa do periférico (RollerCAN: 6–16 V) pode danificá-lo.
+
+**Procedimento:** alimentar o StamPLC pela entrada DC dentro da faixa do periférico (ex.: 12 V para Roller). Para verificar, ler a tensão de entrada no INA226 interno (I²C 0x40, SDA 13, SCL 15, registrador 0x02, LSB 1,25 mV, somente leitura).
+
+**Estado em 2026-12-28:** a ligação direta entre entrada e PWR-CAN é *documentada pelo fabricante* ([página do StamPLC](https://docs.m5stack.com/en/core/StamPLC), nota de alimentação). *Medido em bancada:* 4,38 V na entrada com USB apenas, com o RollerCAN sem resposta em 1M, 500k e 125k; 11,98 V com fonte DC, com o RollerCAN respondendo. Uma placa.
+
+**Referência canônica:** [leitura do INA226 em rollercan-stamplc](https://github.com/maujabur/rollercan-stamplc/blob/main/firmware/src/board.cpp). **Evidência:** [sem movimento, só USB](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/docs/experiments/2026-12-28-bancada-sem-movimento.md), [a 12 V](https://github.com/maujabur/rollercan-stamplc/blob/4099ffb70e361378a1e6d64b9b77e789fa1f4847/docs/experiments/2026-12-28-bancada-12v.md).
