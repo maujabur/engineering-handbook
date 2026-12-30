@@ -43,6 +43,19 @@
 
 **Referência e evidência:** implementação local fornecida pelo responsável e relato de migração bem-sucedida em 20/12/2026. [Repositório canônico (acesso restrito)](https://github.com/maujabur/kiro-move), [baseline com testes e documentação](https://github.com/maujabur/kiro-move/tree/fb00db19abcf26b0a3329520292fdd75198795cf). Recuperação transacional e compatibilidade continuam prioridades de evolução.
 
+## kiro-key — seleção de contas autorizadas do Kiro CLI por saldo
+**Busca:** Kiro CLI, API key, créditos, usage, seleção de conta, Linux, Python, credenciais.
+
+**Finalidade:** consultar créditos incluídos de contas autorizadas e iniciar o Kiro com a chave da conta com maior saldo. Aceita arquivo privado com chaves nomeadas ou anônimas, listagem, seleção manual e dry-run.
+
+**Aplicabilidade:** Linux, Python 3 e Kiro CLI com `chat --v2 --no-interactive "/usage"`. Instalar pelo PATH conforme o README; manter as chaves fora do repositório, com permissão 600. A chave é passada apenas ao ambiente do processo filho.
+
+**Estado em 2026-12-29:** v0.1.0 publicada no repositório próprio. Consulta real e seleção dry-run validadas pelo responsável no Book4; 10 testes sintéticos de CLI passaram, incluindo lançamento simulado com argumentos e diretório preservados. Lançamento com a CLI real ainda não confirmado.
+
+**Limitações:** a autenticação por login pode prevalecer sobre a chave; verificar a identidade efetiva. O saldo não inclui add-ons. Falhas parciais limitam a seleção às consultas bem-sucedidas. A saída e a disponibilidade do modo V2 podem mudar. Usar apenas contas autorizadas; não publicar chaves ou saldos privados.
+
+**Referências:** [repositório público e manual](https://github.com/maujabur/kiro-key), [baseline v0.1.0](https://github.com/maujabur/kiro-key/tree/f144f8403cb1f334962932b24348e6982a63ca06).
+
 ## Snapshot técnico de observação — jogos e simulações interativas
 
 **Busca:** playtest, observabilidade, telemetria sob demanda, snapshot JSON, seed, estado da simulação, diagnóstico, comportamentos emergentes, reprodução de ocorrências.
